@@ -3,6 +3,11 @@
 All notable changes to shell-theme. Versions follow [Semantic Versioning](https://semver.org):
 a token or class rename/removal is a major bump, new components are minor, fixes are patches.
 
+## v0.3.1 (2026-12-01)
+
+- `shell-theme.js`: the `1`–`9` tab shortcuts and `c` no longer fire while any form control has focus, including radio buttons and checkboxes (#1). A number key on a focused radio, such as a 0–10 rating, used to navigate away and leave the form. The CRT toggle itself still takes the shortcuts.
+- JS tests (`node --test js/*.test.mjs`), run in CI.
+
 ## v0.3.0 (2026-11-30)
 
 - GNOME Terminal profile now has a 20% transparent background by default. Change it with `install.sh --transparency N` (0–100; `0` = opaque).

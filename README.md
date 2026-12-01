@@ -26,8 +26,8 @@ No build step. Link the stylesheet (pin a version) and optionally the script:
 ```html
 <meta name="color-scheme" content="dark">
 <style>html{background:#0b0b0b}</style>  <!-- no white flash before CSS loads -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ashahide/shell-theme@v0.3.0/css/shell-theme.css">
-<script src="https://cdn.jsdelivr.net/gh/ashahide/shell-theme@v0.3.0/js/shell-theme.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ashahide/shell-theme@v0.3.1/css/shell-theme.css">
+<script src="https://cdn.jsdelivr.net/gh/ashahide/shell-theme@v0.3.1/js/shell-theme.js" defer></script>
 ```
 
 Self-hosting: copy `css/`, `fonts/` and (optionally) `js/` and `icons/`, keeping
@@ -70,7 +70,7 @@ across pages, and stops typed intros from replaying within a session.
 
 ```sh
 hugo mod init github.com/<you>/<site>
-hugo mod get github.com/ashahide/shell-theme@v0.3.0
+hugo mod get github.com/ashahide/shell-theme@v0.3.1
 ```
 
 Requires Go (for Hugo modules) and Hugo ≥ 0.146. Then use the partials:
@@ -107,7 +107,7 @@ Same palette as 24-bit ANSI colors. Off automatically when `NO_COLOR` is set,
 **Go**
 
 ```sh
-go get github.com/ashahide/shell-theme/ansi@v0.3.0
+go get github.com/ashahide/shell-theme/ansi@v0.3.1
 ```
 
 ```go
@@ -123,7 +123,7 @@ fmt.Println(ansi.StatusLine("NORMAL", "~/data", "v1.4"))
 **Python**
 
 ```sh
-pip install "git+https://github.com/ashahide/shell-theme@v0.3.0#subdirectory=python"
+pip install "git+https://github.com/ashahide/shell-theme@v0.3.1#subdirectory=python"
 ```
 
 ```python
@@ -139,7 +139,7 @@ Make your own terminal match: a GNOME Terminal profile, the JetBrains Mono
 font, a zsh/bash prompt, a tmux status line and a Vim/Neovim colorscheme.
 
 ```sh
-git clone --depth 1 --branch v0.3.0 https://github.com/ashahide/shell-theme ~/.local/share/shell-theme
+git clone --depth 1 --branch v0.3.1 https://github.com/ashahide/shell-theme ~/.local/share/shell-theme
 ~/.local/share/shell-theme/terminal/install.sh --dry-run   # see exactly what would change
 ~/.local/share/shell-theme/terminal/install.sh             # install everything that applies
 ```
@@ -171,7 +171,7 @@ if any terminal file uses a color that isn't in it.
 ## Versioning
 
 Tags follow SemVer (see [CHANGELOG.md](CHANGELOG.md)). Pin a version everywhere:
-`@v0.3.0` in CDN URLs, `go get …@v0.3.0`, `hugo mod get …@v0.3.0`, and `git clone --branch v0.3.0` for the dotfiles.
+`@v0.3.1` in CDN URLs, `go get …@v0.3.1`, `hugo mod get …@v0.3.1`, and `git clone --branch v0.3.1` for the dotfiles.
 Renaming or removing a token or class is a major bump.
 
 ## License
