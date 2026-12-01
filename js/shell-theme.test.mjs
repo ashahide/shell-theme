@@ -48,6 +48,8 @@ test("number keys go to the Nth nav tab from the page", () => {
   const page = load();
   assert.deepEqual(press(page, "3", el("BODY")), { href: "/tab-3/", crtClicks: 0, prevented: true });
   assert.deepEqual(press(page, "9", el("A")), { href: "/tab-9/", crtClicks: 0, prevented: true });
+  // A button that isn't in a form is page chrome, not input.
+  assert.deepEqual(press(page, "2", el("BUTTON", { closest: () => null })), { href: "/tab-2/", crtClicks: 0, prevented: true });
 });
 
 // #1: a number key on a focused form control belongs to that control (a
@@ -61,6 +63,10 @@ for (const [name, target] of [
   ["a textarea", el("TEXTAREA")],
   ["a select", el("SELECT")],
   ["an editable element", el("DIV", { isContentEditable: true })],
+  // Anything inside a form belongs to it too, e.g. toggle buttons used as
+  // chips: leaving mid-form on a stray digit loses the user's input.
+  ["a button inside a form", el("BUTTON", { closest: (sel) => (sel.split(",").map((s) => s.trim()).includes("form") ? {} : null) })],
+  ["a link inside a form", el("A", { closest: (sel) => (sel.split(",").map((s) => s.trim()).includes("form") ? {} : null) })],
 ]) {
   test(`number keys and "c" do nothing while ${name} has focus`, () => {
     const page = load();
