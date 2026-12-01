@@ -10,7 +10,8 @@
 # Parts: font, gnome, zsh, bash, tmux, vim
 #   font   JetBrains Mono (TTF) into ~/.local/share/fonts
 #   gnome  a "shell-theme" GNOME Terminal profile, made the default
-#          (--keep-default-profile to add it without switching)
+#          (--keep-default-profile to add it without switching), with a
+#          20% transparent background (--transparency N, 0-100; 0 = opaque)
 #   zsh    candy-layout prompt; oh-my-zsh theme if oh-my-zsh is present
 #   bash   the same prompt for bash
 #   tmux   vim-style status line
@@ -32,6 +33,7 @@ PROFILE_ID="a5fb8ac0-0b0b-4e6e-8a94-99111415e08f"   # fixed, so re-runs update t
 ALL_PARTS="font gnome zsh bash tmux vim"
 
 DRY=0; UNINSTALL=0; KEEP_DEFAULT=0; ONLY=""; SKIP=""
+TRANSPARENCY=20   # percent; GNOME Terminal background, 0 = opaque
 
 teal=$'\e[38;2;95;184;172m'; muted=$'\e[38;2;138;148;153m'; red=$'\e[38;2;224;143;143m'; bold=$'\e[1m'; reset=$'\e[0m'
 [ -t 1 ] && [ -z "${NO_COLOR:-}" ] || { teal=""; muted=""; red=""; bold=""; reset=""; }
@@ -47,6 +49,8 @@ while [ $# -gt 0 ]; do
     --dry-run) DRY=1 ;;
     --uninstall) UNINSTALL=1 ;;
     --keep-default-profile) KEEP_DEFAULT=1 ;;
+    --transparency) TRANSPARENCY="${2:?--transparency needs a number 0-100}"; shift ;;
+    --transparency=*) TRANSPARENCY="${1#*=}" ;;
     --only) ONLY="${2:?--only needs a list}"; shift ;;
     --only=*) ONLY="${1#*=}" ;;
     --skip) SKIP="${2:?--skip needs a list}"; shift ;;
@@ -56,6 +60,10 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
+
+if ! [[ "$TRANSPARENCY" =~ ^[0-9]+$ ]] || [ "$TRANSPARENCY" -gt 100 ]; then
+  warn "--transparency must be a whole number from 0 to 100 (got: $TRANSPARENCY)"; exit 1
+fi
 
 wanted() {
   local p="$1"
@@ -167,6 +175,14 @@ do_gnome() {
   gset use-system-font false
   gset font "'JetBrains Mono 12'"
   gset audible-bell false
+  gset use-theme-transparency false
+  if [ "$TRANSPARENCY" -gt 0 ]; then
+    gset use-transparent-background true
+    gset background-transparency-percent "$TRANSPARENCY"
+    note "background ${TRANSPARENCY}% transparent"
+  else
+    gset use-transparent-background false
+  fi
   if [ "$KEEP_DEFAULT" = 0 ]; then
     local cur; cur="$(gsettings get org.gnome.Terminal.ProfilesList default)"
     if [[ "$cur" != *"$PROFILE_ID"* ]]; then state_set gnome_default "$cur"; fi

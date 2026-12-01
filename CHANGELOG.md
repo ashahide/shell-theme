@@ -3,6 +3,10 @@
 All notable changes to shell-theme. Versions follow [Semantic Versioning](https://semver.org):
 a token or class rename/removal is a major bump, new components are minor, fixes are patches.
 
+## v0.3.0 (2026-11-30)
+
+- GNOME Terminal profile now has a 20% transparent background by default. Change it with `install.sh --transparency N` (0–100; `0` = opaque).
+
 ## v0.2.0 (2026-11-30)
 
 Terminal dotfiles with an installer (`terminal/install.sh`).
