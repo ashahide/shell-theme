@@ -13,6 +13,7 @@
   [[module.mounts]]
     source = "js"
     target = "assets/shell-theme"
+    excludeFiles = "*.test.mjs"
   [[module.mounts]]
     source = "fonts"
     target = "static/fonts"

@@ -1,5 +1,5 @@
 # Checks that every palette copy (CSS, Go, Python) matches tokens.json, and
-# that the Go and Python helpers behave.
+# that the Go and Python helpers and js/shell-theme.js behave.
 name: CI
 on:
   push:
@@ -26,3 +26,6 @@ jobs:
           assert t.fg("x", t.ACCENT) == "\x1b[38;2;95;184;172mx\x1b[0m"
           print("ok")
           PY
+      # Node is preinstalled on the runner; the tests need no packages.
+      - name: JS tests (shell-theme.js)
+        run: node --test js/*.test.mjs
