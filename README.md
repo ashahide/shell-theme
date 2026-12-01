@@ -2,8 +2,9 @@
 
 A dark, muted-teal, terminal-style design system: the look of
 [ashahide.github.io](https://ashahide.github.io), packaged so any of my tools can
-reuse it. One palette, three ways in: **plain CSS** for any web page, a **Hugo
-module** for Hugo sites, and **Go/Python helpers** for command-line tools.
+reuse it. One palette, four ways in: **plain CSS** for any web page, a **Hugo
+module** for Hugo sites, **Go/Python helpers** for command-line tools, and
+**dotfiles** for your own terminal.
 
 ```
 andy@shahidehpour:~/research$ █
@@ -25,8 +26,8 @@ No build step. Link the stylesheet (pin a version) and optionally the script:
 ```html
 <meta name="color-scheme" content="dark">
 <style>html{background:#0b0b0b}</style>  <!-- no white flash before CSS loads -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ashahide/shell-theme@v0.1.0/css/shell-theme.css">
-<script src="https://cdn.jsdelivr.net/gh/ashahide/shell-theme@v0.1.0/js/shell-theme.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ashahide/shell-theme@v0.2.0/css/shell-theme.css">
+<script src="https://cdn.jsdelivr.net/gh/ashahide/shell-theme@v0.2.0/js/shell-theme.js" defer></script>
 ```
 
 Self-hosting: copy `css/`, `fonts/` and (optionally) `js/` and `icons/`, keeping
@@ -69,7 +70,7 @@ across pages, and stops typed intros from replaying within a session.
 
 ```sh
 hugo mod init github.com/<you>/<site>
-hugo mod get github.com/ashahide/shell-theme@v0.1.0
+hugo mod get github.com/ashahide/shell-theme@v0.2.0
 ```
 
 Requires Go (for Hugo modules) and Hugo ≥ 0.146. Then use the partials:
@@ -106,7 +107,7 @@ Same palette as 24-bit ANSI colors. Off automatically when `NO_COLOR` is set,
 **Go**
 
 ```sh
-go get github.com/ashahide/shell-theme/ansi@v0.1.0
+go get github.com/ashahide/shell-theme/ansi@v0.2.0
 ```
 
 ```go
@@ -122,7 +123,7 @@ fmt.Println(ansi.StatusLine("NORMAL", "~/data", "v1.4"))
 **Python**
 
 ```sh
-pip install "git+https://github.com/ashahide/shell-theme@v0.1.0#subdirectory=python"
+pip install "git+https://github.com/ashahide/shell-theme@v0.2.0#subdirectory=python"
 ```
 
 ```python
@@ -132,10 +133,45 @@ print(heading("Results"))
 print(status_line("NORMAL", "~/data", "v1.4"))
 ```
 
+## Your terminal (dotfiles)
+
+Make your own terminal match: a GNOME Terminal profile, the JetBrains Mono
+font, a zsh/bash prompt, a tmux status line and a Vim/Neovim colorscheme.
+
+```sh
+git clone --depth 1 --branch v0.2.0 https://github.com/ashahide/shell-theme ~/.local/share/shell-theme
+~/.local/share/shell-theme/terminal/install.sh --dry-run   # see exactly what would change
+~/.local/share/shell-theme/terminal/install.sh             # install everything that applies
+```
+
+```
+andy@laptop [10:42:07 PM] [~/projects/site] [main *]
+-> %
+```
+
+| Part | What it does |
+|---|---|
+| `font` | JetBrains Mono (TTF) into `~/.local/share/fonts/shell-theme/` |
+| `gnome` | a **shell-theme** GNOME Terminal profile (16-color palette, cursor, selection, font), made the default; `--keep-default-profile` adds it without switching |
+| `zsh` | oh-my-zsh's **candy** layout in the theme colors: `user@host [time] [~/path] [branch *]`, then `-> %` (red after a failed command). Sets `ZSH_THEME="shell-theme"` with oh-my-zsh, otherwise sources the prompt from `~/.zshrc` |
+| `bash` | the same prompt for bash |
+| `tmux` | a status line like the site's: `NORMAL`/`PREFIX`/`COPY` badge, session, windows, `~/path │ date │ host`; teal active pane border and selection |
+| `vim` | `colorscheme shell-theme` for Vim and Neovim (also sets Neovim's `:terminal` colors), enabled in `init.lua`/`init.vim`/`.vimrc` |
+
+Options: `--only zsh,tmux`, `--skip gnome`, `--dry-run`, `--uninstall`.
+It backs up every file it edits to `~/.config/shell-theme/backups/<time>/`, keeps
+its edits between `>>> shell-theme >>>` / `<<< shell-theme <<<` markers, is safe
+to re-run (to update, `git pull` the clone and run it again), and
+`--uninstall` removes its blocks and restores your previous zsh theme and
+default terminal profile.
+
+The 16 terminal colors live in `tokens.json` (`ansi`, `terminal`); tests fail
+if any terminal file uses a color that isn't in it.
+
 ## Versioning
 
 Tags follow SemVer (see [CHANGELOG.md](CHANGELOG.md)). Pin a version everywhere:
-`@v0.1.0` in CDN URLs, `go get …@v0.1.0`, and `hugo mod get …@v0.1.0`.
+`@v0.2.0` in CDN URLs, `go get …@v0.2.0`, `hugo mod get …@v0.2.0`, and `git clone --branch v0.2.0` for the dotfiles.
 Renaming or removing a token or class is a major bump.
 
 ## License

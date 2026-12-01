@@ -3,6 +3,15 @@
 All notable changes to shell-theme. Versions follow [Semantic Versioning](https://semver.org):
 a token or class rename/removal is a major bump, new components are minor, fixes are patches.
 
+## v0.2.0 (2026-11-30)
+
+Terminal dotfiles with an installer (`terminal/install.sh`).
+
+- 16-color ANSI palette and terminal colors added to `tokens.json` (every color at least 4.5:1 on the background, except ANSI black, which is for backgrounds).
+- GNOME Terminal profile, JetBrains Mono TTF, zsh prompt in oh-my-zsh's candy layout (oh-my-zsh theme or standalone), matching bash prompt, tmux status line with NORMAL/PREFIX/COPY modes, Vim/Neovim colorscheme.
+- Installer: `--dry-run`, `--only`/`--skip`, `--uninstall`; backs up every edited file, uses marker blocks, safe to re-run; uninstall restores the previous zsh theme and default terminal profile.
+- Tests: the GNOME palette matches `tokens.json` in ANSI order, and every color in `terminal/` comes from `tokens.json`.
+
 ## v0.1.0 (2026-11-30)
 
 First release, extracted from [ashahide.github.io](https://ashahide.github.io) v1.4.
