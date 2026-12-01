@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- shell-theme demo for plain HTML (no build step). Open this file directly, or
+     use the CDN link shown in the README. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <style>html{background:#0b0b0b}</style>
+  <title>~/demo</title>
+  <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/shell-theme.css">
+  <script src="../js/shell-theme.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-title" href="#"><span class="prompt-user">you</span>@<span class="prompt-host">tool</span><span class="prompt-path">:~/demo$</span></a>
+      <nav aria-label="Main"><ul>
+        <li><a href="#" aria-current="page">Overview</a></li>
+        <li><a href="#">Data</a></li>
+        <li><a href="#">Settings</a></li>
+      </ul></nav>
+    </div>
+  </header>
+  <div class="content">
+    <main>
+      <h1>Demo</h1>
+      <div class="term">
+        <p class="term-line"><span class="term-prompt">$</span> <span class="term-cmd" style="--n: 6; --delay: 0.15s">whoami</span></p>
+        <div class="term-out" style="--delay: 0.6s"><p>A tool styled with shell-theme.</p></div>
+      </div>
+      <h2 class="section-heading">Components</h2>
+      <p><span class="badge">badge</span> <a class="cmd-link" href="https://example.org"><span class="cmd-verb">xdg-open </span>docs</a></p>
+      <pre class="ls"><span class="ls-cmd"><span class="term-prompt">$</span> ls -la ~/demo</span>
+<span class="ls-total">total 2</span>
+<span class="ls-row">drwxr-xr-x  2 you 2026 <span class="ls-name">data/</span></span>
+<span class="ls-row ls-file">-rw-r--r--  1 you 2026 <span class="ls-name">README.md</span></span></pre>
+      <details class="cmd-toggle"><summary><span class="cmd-label">cat notes.txt</span></summary><p>Hidden until opened.</p></details>
+      <ul class="profile-links"><li><a class="profile-link" href="#"><span>[github]</span></a></li></ul>
+    </main>
+    <footer class="site-footer statusline">
+      <span class="sl-mode" aria-hidden="true"></span><span class="sl-path">~/demo</span><span class="sl-fill"></span>
+      <span class="sl-item sl-crt"><input type="checkbox" id="crt-toggle" class="visually-hidden"><label for="crt-toggle">crt:<span class="sl-crt-off">off</span><span class="sl-crt-on">on</span></label></span>
+      <span class="sl-item">v0.1.0</span>
+    </footer>
+  </div>
+</body>
+</html>

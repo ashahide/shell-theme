@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shell-theme"
+version = "0.1.0"
+description = "shell-theme palette for terminal tools (teal, terminal-style ANSI colors)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+
+[tool.setuptools]
+packages = ["shell_theme"]

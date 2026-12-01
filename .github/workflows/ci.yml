@@ -1,0 +1,28 @@
+# Checks that every palette copy (CSS, Go, Python) matches tokens.json, and
+# that the Go and Python helpers behave.
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Go tests (includes CSS/Python palette check)
+        run: go test ./...
+      - name: Python smoke test
+        run: |
+          python3 - <<'PY'
+          import sys; sys.path.insert(0, "python")
+          import shell_theme as t
+          t.ENABLED = False
+          assert t.prompt("u", "h", "~/x") == "u@h:~/x$"
+          assert t.status_line("NORMAL", "~", "v1") == " NORMAL  ~ │ v1"
+          t.ENABLED = True
+          assert t.fg("x", t.ACCENT) == "\x1b[38;2;95;184;172mx\x1b[0m"
+          print("ok")
+          PY

@@ -1,0 +1,22 @@
+{{- /*
+  vim-style status line. Call with a dict:
+    {{ partial "shell-theme/statusline.html" (dict "page" . "version" "1.4" "updated" $time "owner" site.Title) }}
+  "version", "updated" (a time.Time) and "owner" are optional. Includes the
+  CSS-only CRT toggle (shell-theme.js remembers it) and the keys hint.
+*/ -}}
+{{- $p := .page }}
+<footer class="site-footer statusline">
+  <span class="sl-mode" aria-hidden="true"></span>
+  <span class="sl-path">{{ if eq $p.Kind "404" }}~/<span class="nf-path">404</span>{{ else }}{{ partial "shell-theme/shell-path.html" $p }}{{ end }}</span>
+  <span class="sl-fill"></span>
+  <span class="sl-item sl-crt">
+    <input type="checkbox" id="crt-toggle" class="visually-hidden">
+    <label for="crt-toggle" title="Toggle CRT mode (key: c)">crt:<span class="sl-crt-off">off</span><span class="sl-crt-on">on</span></label>
+  </span>
+  <span class="sl-item sl-keys" title="Keyboard shortcuts">keys: 1-{{ len site.Menus.main }} c</span>
+  {{- with .version }}<span class="sl-item">v{{ . }}</span>{{ end }}
+  {{- with .updated }}{{ if not .IsZero }}
+  <span class="sl-item">updated <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time></span>
+  {{- end }}{{ end }}
+  <span class="sl-item sl-copy">&copy; {{ now.Year }} {{ .owner | default site.Title }}</span>
+</footer>

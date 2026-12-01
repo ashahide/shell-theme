@@ -1,0 +1,23 @@
+{{- /*
+  Two-row terminal header: "user@host:<folder>$" prompt, then the main menu.
+  Configure in hugo.toml:  [params.shellTheme] user = "andy"  host = "example"
+  (defaults: user "user", host = site title lowercased). The prompt's link
+  carries the real site title as its accessible name.
+*/ -}}
+{{- $cfg := site.Params.shellTheme | default dict }}
+{{- $user := $cfg.user | default "user" }}
+{{- $host := $cfg.host | default (lower (replaceRE `\s+` "" site.Title)) }}
+{{- $path := partial "shell-theme/shell-path.html" . }}
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}, home"><span class="prompt-user">{{ $user }}</span>@<span class="prompt-host">{{ $host }}</span><span class="prompt-path">:{{ if eq .Kind "404" }}~/<span class="nf-path">404</span>{{ else }}{{ $path }}{{ end }}$</span></a>
+    <nav aria-label="Main">
+      <ul>
+        {{- range site.Menus.main }}
+        {{- $current := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
+        <li><a href="{{ .URL }}"{{ if $current }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+  </div>
+</header>

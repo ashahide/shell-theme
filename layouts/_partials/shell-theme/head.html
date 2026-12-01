@@ -1,0 +1,31 @@
+{{- /*
+  shell-theme <head> pieces. Call right after <meta charset> and viewport:
+    {{ partial "shell-theme/head.html" . }}
+  Emits: dark background before first paint, the pre-paint script (html.js,
+  CRT restore, typed-intro skip), the browser tab title (shell path), font
+  preload, favicon links, the theme CSS and the optional theme JS.
+  Site CSS should be linked after this so it can build on the theme.
+*/ -}}
+<meta name="color-scheme" content="dark">
+<style>html{background:#0b0b0b;color-scheme:dark}</style>
+<script>(function(d){d.classList.add("js");try{if(localStorage.getItem("crt")==="on")d.dataset.crt="on";if(sessionStorage.getItem("typed"))d.classList.add("typed-seen")}catch(e){}})(document.documentElement)</script>
+<title>{{ partial "shell-theme/shell-path.html" . }}</title>
+<link rel="preload" href="{{ "fonts/JetBrainsMono-wght-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="icon" href="{{ "favicon-32.png" | relURL }}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+<meta name="theme-color" content="#0b0b0b">
+{{- with resources.Get "shell-theme/shell-theme.js" }}
+  {{- with . | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+  {{- end }}
+{{- end }}
+{{- with resources.Get "shell-theme/shell-theme.css" }}
+  {{- if hugo.IsProduction }}
+    {{- with . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+    {{- end }}
+  {{- else }}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{- end }}
+{{- end }}

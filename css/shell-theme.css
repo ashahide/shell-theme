@@ -1,0 +1,412 @@
+/*!
+ * shell-theme v0.1.0: a dark, teal, terminal-style design system.
+ * https://github.com/ashahide/shell-theme · MIT (code), SIL OFL 1.1 (JetBrains Mono)
+ *
+ * Drop-in for any page: link this file and keep fonts/ next to css/ (the font
+ * URL is relative: ../fonts/). Everything is plain CSS; JS (js/shell-theme.js)
+ * is optional and only adds keyboard shortcuts and CRT-mode memory.
+ *
+ * Sections: 1 tokens · 2 base · 3 header · 4 layout · 5 headings & text bits ·
+ * 6 badges · 7 term blocks · 8 ascii banner · 9 ls blocks · 10 command toggles
+ * & links · 11 profile links · 12 status line · 13 keyboard hints · 14 CRT mode ·
+ * 15 404 · 16 motion · 17 scrollbars · 18 small screens
+ */
+
+/* 1. Tokens ---------------------------------------------------------------
+   The palette mirrors tokens.json (CI checks they match). Override any of
+   these on :root to re-skin without touching the rest. */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono-wght-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: optional;   /* never swap fonts mid-view (reads as a flash); preload it */
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0b0b0b;          /* page background */
+  --bg-raised: #111415;   /* header bar, status line, code blocks */
+  --accent: #5fb8ac;      /* links, headings, prompt, active states */
+  --accent-dim: #3d7f76;  /* gradient end for large accent text */
+  --text: #e6e8ea;        /* body text */
+  --muted: #8a9499;       /* secondary text */
+  --rule: #1f2a2c;        /* borders */
+  --scrollbar: #2b3a3c;   /* scrollbar thumb */
+  --error: #e08f8f;       /* shell errors */
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-mono);   /* headings, prompt, nav */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --max-width: 58rem;     /* content column and header width */
+}
+
+/* 2. Base ----------------------------------------------------------------- */
+* { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+/* Depth: a faint teal glow behind the top of every page */
+body {
+  background:
+    radial-gradient(ellipse 70rem 28rem at 50% -8rem, rgb(95 184 172 / 0.11), transparent 70%)
+    no-repeat,
+    var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.1875rem; /* 19px */
+  line-height: 1.65;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  transition: text-underline-offset 0.2s var(--ease-out), text-decoration-thickness 0.2s, color 0.2s;
+}
+a:hover { text-underline-offset: 0.3em; text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+h1, h2, h3 { color: var(--accent); line-height: 1.25; font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; }
+h1 { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.03em; }
+
+/* Page titles read as commands: a "> " prompt and a block cursor */
+main h1::before { content: "> "; color: var(--muted); font-weight: 500; }
+main h1::after,
+.site-title::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.95em;
+  margin-left: 0.2em;
+  vertical-align: -0.1em;
+  background: var(--accent);
+  opacity: 0.85;
+}
+code, kbd, samp, pre { font-family: var(--font-mono); font-size: 0.9em; }
+
+::selection { background: var(--accent); color: var(--bg); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 3. Header: a two-row terminal header -------------------------------------
+   Row 1 is the shell prompt for the current folder (andy@host:~/path$),
+   row 2 the tabs. Always two rows, so the height never changes between pages. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg-raised);
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-header-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0.7rem 2.5rem 0.55rem;
+}
+
+.site-title {
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.site-title .prompt-host { color: var(--text); font-weight: 500; }
+.site-title .prompt-path { color: var(--muted); font-weight: 500; }
+.site-title::after { width: 0.5em; height: 1.05em; vertical-align: -0.2em; margin-left: 0.15em; }
+
+.site-header ul { display: flex; flex-wrap: wrap; gap: 0 1.4rem; list-style: none; margin: 0; padding: 0; }
+
+.site-header nav a {
+  display: block;
+  font-size: 0.9375rem;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-header nav a:hover { color: var(--accent); }
+
+.site-header nav a[aria-current="page"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.site-title, .site-header nav a { font-family: var(--font-display); }
+.site-title { letter-spacing: -0.01em; }
+.site-header nav a { transition: color 0.2s, border-color 0.25s var(--ease-out); }
+.site-header nav a:hover { border-bottom-color: var(--rule); }
+.site-header nav a[aria-current="page"]:hover { border-bottom-color: var(--accent); }
+
+/* 4. Layout: one centered column, a size container for the ASCII banner ---- */
+.content {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2rem 2.5rem;
+}
+.content { container-type: inline-size; }
+
+/* 5. Headings & text bits ---------------------------------------------------
+   .section-heading: a Markdown-style "## " heading with a rule under it.
+   In Hugo Markdown: "## Title {.section-heading}". */
+.section-heading { margin-top: 1rem; }
+.section-heading + p { margin-top: 0.75rem; }
+.section-heading::before { content: "## "; color: var(--muted); font-weight: 500; }
+.section-heading {
+  margin: 2rem 0 0;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.5rem;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+
+.empty-note { color: var(--muted); font-style: italic; }
+
+/* 6. Badges: small square-cornered tags. Add color variants per project. --- */
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.badge { font-family: var(--font-display); }
+
+/* 7. Term blocks: "$ command" lines with output, optionally typed ----------
+   <p class="term-line"><span class="term-prompt">$</span>
+     <span class="term-cmd" style="--n: 6; --delay: 0.15s">whoami</span></p>
+   <div class="term-out" style="--delay: 0.6s">...</div>
+   The typing plays unless <html> has .typed-seen (set by shell-theme.js after
+   the first view in a session) and never with reduced motion. */
+.term { font-size: 1.0625rem; }
+.term p { margin: 0; }
+.term-line { font-family: var(--font-mono); color: var(--text); margin: 0.1rem 0 !important; }
+.term-prompt { color: var(--accent); font-weight: 700; font-family: var(--font-mono); }
+.term-cmd { display: inline-block; vertical-align: bottom; white-space: nowrap; overflow: hidden; }
+.term-out { margin: 0.2rem 0 1rem; }
+.term-out > p { margin: 0 0 0.5rem; }
+.term-cursor {
+  display: inline-block; width: 0.6em; height: 1.1em; vertical-align: -0.2em;
+  background: var(--accent); opacity: 0.85;
+}
+
+/* 8. ASCII banner: figlet text that exactly fills its container ------------
+   <pre class="ascii-banner" style="--cols: 132" aria-hidden="true">...</pre>
+   JetBrains Mono glyphs are 0.6em wide, so font-size = width / (cols * 0.6).
+   Needs a size-container ancestor (.content is one). */
+.ascii-banner {
+  margin: 0.5rem 0 2rem;
+  font-family: var(--font-mono);
+  font-size: calc(100cqi / (var(--cols) * 0.6));
+  line-height: 1.05;
+  color: var(--accent);
+  background: linear-gradient(180deg, var(--accent) 30%, var(--accent-dim));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* 9. ls blocks: a <pre class="ls"> listing ---------------------------------
+   Use a real <pre> with real spaces so it copies as aligned text. Rows can be
+   <label class="ls-row">s (e.g. for filter inputs): inline-block, full width. */
+.ls { margin: 1.5rem 0 0.5rem; padding: 0.9rem 1.1rem; border: 1px solid var(--rule); background: var(--bg-raised); font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.7; }
+.ls-cmd { color: var(--text); }
+.ls-total { color: var(--muted); }
+.ls-row { display: inline-block; width: 100%; cursor: pointer; color: var(--muted); border-radius: 2px; }
+.ls-row:hover { background: rgb(95 184 172 / 0.08); color: var(--text); }
+.ls-name { color: var(--accent); font-weight: 700; }
+.ls-file .ls-name { color: var(--text); font-weight: 500; }
+
+/* 10. Command toggles and links ----------------------------------------------
+   <details class="cmd-toggle"><summary><span class="cmd-label">cat abstract.txt</span></summary>
+   <a class="cmd-link" href="..."><span class="cmd-verb">xdg-open </span>paper</a>
+   External links in <main> get a "↗" (opt out with .no-arrow). Linux commands
+   throughout (xdg-open, not macOS open) to match the bash voice. */
+.cmd-toggle > summary { list-style: none; font-family: var(--font-mono); font-size: 0.875rem; }
+.cmd-toggle > summary::-webkit-details-marker { display: none; }
+.cmd-toggle > summary::before { content: "▸ "; color: var(--accent); }
+.cmd-toggle[open] > summary::before { content: "▾ "; }
+.cmd-hint { color: var(--muted); }
+
+.cmd-link { font-family: var(--font-mono); font-size: 0.875rem; }
+.cmd-verb { color: var(--muted); }
+main a[href^="http"]:not(.profile-link):not(.no-arrow)::after { content: " ↗"; font-size: 0.8em; text-decoration: none; display: inline-block; }
+
+/* 11. Profile links: [github] [linkedin], archived under a "# deprecated" line */
+.profile-links { display: flex; flex-wrap: wrap; gap: 0.75rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--bg-raised);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s, color 0.15s;
+}
+.profile-link .icon { flex: none; color: var(--accent); }
+.profile-archived { margin: 0.9rem 0 0; font-size: 0.9375rem; color: var(--muted); }
+.profile-archived a { color: var(--muted); }
+.profile-archived a:hover { color: var(--accent); }
+.profile-link:hover { border-color: var(--accent); color: var(--accent); }
+.profile-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.profile-link { transition: border-color 0.2s, color 0.2s, transform 0.2s var(--ease-out), background-color 0.2s; }
+.profile-link:hover { transform: translateY(-2px); }
+.profile-link, .profile-archived { font-family: var(--font-mono); }
+.profile-link { font-size: 0.9375rem; }
+.profile-link { border-color: transparent; background: none; padding: 0.35rem 0.6rem; margin-left: -0.6rem; }
+.profile-link:hover { border-color: var(--rule); background: var(--bg-raised); }
+.profile-links { gap: 0.25rem 1rem; }
+
+/* 12. Status line (vim/tmux style) -------------------------------------------
+   Sticky to the bottom of the screen on devices with a fine pointer. The mode
+   badge reacts with pure CSS: NORMAL, CRT (CRT on), INSERT (keyboard focus in
+   a form control or summary), VISUAL (hovering a link). Later rules win. */
+.statusline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  margin-top: 4rem;
+  border: 1px solid var(--rule);
+  background: var(--bg-raised);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.statusline > span { padding: 0 0.7rem; white-space: nowrap; }
+.sl-mode { background: var(--accent); color: var(--bg); font-weight: 800; letter-spacing: 0.04em; }
+.sl-path { color: var(--text); border-right: 1px solid var(--rule); }
+.sl-fill { flex: 1; padding: 0 !important; }
+.sl-item { border-left: 1px solid var(--rule); }
+.sl-crt label { cursor: pointer; color: var(--text); }
+.sl-crt label:hover { color: var(--accent); }
+.sl-crt-on { display: none; }
+#crt-toggle:checked ~ label .sl-crt-on { display: inline; color: var(--accent); }
+#crt-toggle:checked ~ label .sl-crt-off { display: none; }
+#crt-toggle:focus-visible ~ label { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sl-keys { display: none; }
+@media (max-width: 75rem) { .statusline .sl-keys, .statusline .sl-copy { display: none !important; } }
+@media (hover: hover) and (pointer: fine) {
+  .statusline { position: sticky; bottom: 0; z-index: 5; }
+  html.js .sl-keys { display: inline; }
+}
+
+.sl-mode::before { content: "NORMAL"; }
+html[data-crt="on"] .sl-mode::before, html:has(#crt-toggle:checked) .sl-mode::before { content: "CRT"; }
+html:has(input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible) .sl-mode { background: var(--text); }
+html:has(input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible) .sl-mode::before { content: "INSERT"; }
+html:has(a:hover) .sl-mode { background: var(--bg); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+html:has(a:hover) .sl-mode::before { content: "VISUAL"; }
+
+/* 13. Keyboard hints: digits before each nav tab (keyboard devices, with JS) */
+@media (hover: hover) and (pointer: fine) {
+  html.js .site-header ul { counter-reset: navkey; }
+  html.js .site-header nav li { counter-increment: navkey; }
+  html.js .site-header nav a::before {
+    content: counter(navkey);
+    margin-right: 0.35em;
+    font-size: 0.75em;
+    color: var(--muted);
+    vertical-align: 0.15em;
+  }
+}
+
+/* 14. CRT mode: scanlines, phosphor glow, vignette. Opt-in only. -------------
+   Toggled by the #crt-toggle checkbox (CSS :has) or html[data-crt="on"]. */
+html:has(#crt-toggle:checked), html[data-crt="on"] { --crt: 1; }
+html:has(#crt-toggle:checked) body, html[data-crt="on"] body {
+  text-shadow: 0 0 3px rgb(95 184 172 / 0.35), 0 0 1px rgb(230 232 234 / 0.25);
+}
+html:has(#crt-toggle:checked) body::after, html[data-crt="on"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, rgb(0 0 0 / 0) 0 2px, rgb(0 0 0 / 0.28) 2px 3px),
+    radial-gradient(ellipse at center, rgb(0 0 0 / 0) 55%, rgb(0 0 0 / 0.55) 100%);
+}
+
+/* 15. 404: "bash: cd: ~/x: No such file or directory" ------------------------ */
+.nf { margin-top: 1rem; font-family: var(--font-mono); font-size: 1rem; }
+.nf-err { color: var(--error); margin: 0.25rem 0 0.75rem !important; }
+.nf-joke { color: var(--text); font-family: var(--font-body); font-size: 1.1875rem; margin-bottom: 1.25rem !important; }
+.nf-ls { list-style: none; padding: 0; margin: 0.25rem 0 1rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.nf-ls a { font-weight: 700; }
+
+/* 16. Motion: only without prefers-reduced-motion ---------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Cross-page cross-fade (Chrome, Edge, Safari); the header holds still.
+     Never fade the old page to empty or animate content on load: that flashes. */
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 200ms; animation-timing-function: ease; }
+
+  @keyframes cursor-blink { 50% { opacity: 0; } }
+  main h1::after, .site-title::after { animation: cursor-blink 1.1s steps(1) infinite; }
+
+  @keyframes type-in { from { width: 0; } }
+  @keyframes appear { from { opacity: 0; } }
+  /* Each command types over its own length (--n characters, 45ms each) */
+  html:not(.typed-seen) .term-cmd {
+    width: calc(var(--n) * 1ch);
+    animation: type-in calc(var(--n) * 45ms) steps(var(--n)) var(--delay) both;
+  }
+  html:not(.typed-seen) .term-out,
+  html:not(.typed-seen) .term-last { animation: appear 0.25s ease var(--delay) both; }
+  .term-cursor { animation: cursor-blink 1.1s steps(1) infinite; }
+}
+
+/* 17. Scrollbars, caret ------------------------------------------------------ */
+html { scrollbar-color: var(--scrollbar) var(--bg); scrollbar-width: thin; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar); border: 2px solid var(--bg); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+* { caret-color: var(--accent); }
+
+/* 18. Small screens ---------------------------------------------------------- */
+@media (max-width: 48rem) {
+  .site-header { position: static; }   /* the wrapped nav is tall; don't pin it over the page */
+  .site-header-inner { padding: 0.75rem 1.25rem; }
+  .site-header ul { gap: 0 1.25rem; }
+  .ascii-banner { display: none; }
+  .statusline .sl-item:not(.sl-crt) { display: none; }
+  .ls { font-size: 0.75rem; overflow-x: auto; }
+  .content { padding: 1.5rem 1.25rem; }
+}

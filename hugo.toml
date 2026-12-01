@@ -1,0 +1,24 @@
+# shell-theme as a Hugo module. In a site:
+#   [module]
+#     [[module.imports]]
+#       path = "github.com/ashahide/shell-theme"
+# then in <head>: {{ partial "shell-theme/head.html" . }}
+[module]
+  [module.hugoVersion]
+    extended = false
+    min = "0.146.0"
+  [[module.mounts]]
+    source = "css"
+    target = "assets/shell-theme"
+  [[module.mounts]]
+    source = "js"
+    target = "assets/shell-theme"
+  [[module.mounts]]
+    source = "fonts"
+    target = "static/fonts"
+  [[module.mounts]]
+    source = "icons"
+    target = "static"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"

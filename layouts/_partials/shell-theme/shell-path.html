@@ -1,0 +1,10 @@
+{{- /* The page's "folder" as a shell path: "~" for home, "~/research",
+       "~/posts/my-post", "~/404" for the not-found page. One source for the
+       header prompt, the browser tab title, and the status line. */ -}}
+{{- $p := "~" }}
+{{- if eq .Kind "404" }}
+  {{- $p = "~/404" }}
+{{- else }}
+  {{- with strings.TrimSuffix "/" (strings.TrimPrefix "/" .RelPermalink) }}{{ $p = printf "~/%s" . }}{{ end }}
+{{- end }}
+{{- return $p }}

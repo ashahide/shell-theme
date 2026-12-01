@@ -1,0 +1,22 @@
+{{- /*
+  Terminal 404 body: "$ cd ~/<path>" -> "bash: cd: ...: No such file or directory",
+  a joke line, then "$ ls ~" with the main menu. Use inside your 404 layout:
+    {{ partial "shell-theme/notfound.html" (dict "joke" "This page was lost to follow-up." "home" "welcome") }}
+  "home" names the link to "/" in the listing (default "home").
+  A tiny inline script fills in the requested path (generic text without JS).
+*/ -}}
+<h1 class="visually-hidden">Page not found</h1>
+<div class="term nf">
+  <p class="term-line"><span class="term-prompt">$</span> cd ~/<span class="nf-path">that-page</span></p>
+  <p class="nf-err">bash: cd: ~/<span class="nf-path">that-page</span>: No such file or directory</p>
+  {{- with .joke }}<p class="nf-joke">{{ . }}</p>{{ end }}
+  <p class="term-line"><span class="term-prompt">$</span> ls ~</p>
+  <ul class="nf-ls">
+    {{- $home := .home | default "home" }}
+    {{- range site.Menus.main }}
+    <li><a href="{{ .URL }}">{{ strings.TrimSuffix "/" (strings.TrimPrefix "/" .URL) | default $home }}/</a></li>
+    {{- end }}
+  </ul>
+  <p class="term-line"><span class="term-prompt">$</span> <span class="term-cursor" aria-hidden="true"></span></p>
+</div>
+<script>(function(){var p=decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,"");if(p)document.querySelectorAll(".nf-path").forEach(function(e){e.textContent=p})})()</script>
