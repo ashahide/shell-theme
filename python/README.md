@@ -3,5 +3,5 @@
 The shell-theme palette for terminal tools. See the [main README](https://github.com/ashahide/shell-theme#terminal-tools).
 
 ```sh
-pip install "git+https://github.com/ashahide/shell-theme@v0.3.1#subdirectory=python"
+pip install "git+https://github.com/ashahide/shell-theme@v0.3.2#subdirectory=python"
 ```
