@@ -10,10 +10,12 @@
   [[module.mounts]]
     source = "css"
     target = "assets/shell-theme"
+  # Only the script itself: js/ also holds its tests. A file mount works on
+  # every supported Hugo (excludeFiles was removed in Hugo 0.153; its
+  # replacement, files, needs 0.153+).
   [[module.mounts]]
-    source = "js"
-    target = "assets/shell-theme"
-    excludeFiles = "*.test.mjs"
+    source = "js/shell-theme.js"
+    target = "assets/shell-theme/shell-theme.js"
   [[module.mounts]]
     source = "fonts"
     target = "static/fonts"
