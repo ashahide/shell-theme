@@ -3,6 +3,11 @@
 All notable changes to shell-theme. Versions follow [Semantic Versioning](https://semver.org):
 a token or class rename/removal is a major bump, new components are minor, fixes are patches.
 
+## v0.3.2 (2026-12-12)
+
+- Hugo module: fix the build on Hugo 0.153 and later. v0.3.1 kept the JS tests out of sites with `excludeFiles`, which Hugo 0.153 removed, so any site on a current Hugo failed to build. The module now mounts `js/shell-theme.js` alone, which works on every supported Hugo (0.146+).
+- CI builds a site that imports the module on Hugo 0.146.0 and 0.171.0 (`.github/hugo-smoke.sh`).
+
 ## v0.3.1 (2026-12-01)
 
 - `shell-theme.js`: the `1`–`9` tab shortcuts and `c` no longer fire while any form control has focus, including radio buttons and checkboxes, or while anything inside a `<form>` has focus, such as toggle buttons used as chips (#1). A number key on a focused radio, such as a 0–10 rating, used to navigate away and leave the form. The CRT toggle itself still takes the shortcuts.
